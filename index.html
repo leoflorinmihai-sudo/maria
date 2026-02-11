@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Pentru Maria ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:Arial, sans-serif;
+background:black;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+.background{
+position:fixed;
+width:100%;
+height:100%;
+background:url('https://i.ibb.co/Tx7w9p7F/40481-A74-8-CC1-4-D78-8-A14-5-E8-D8-CCAAF39.jpg') center/cover no-repeat;
+animation:zoom 20s infinite alternate ease-in-out;
+filter:brightness(0.6);
+z-index:-1;
+}
+
+@keyframes zoom{
+from{transform:scale(1);}
+to{transform:scale(1.1);}
+}
+
+.container{
+padding-top:90px;
+}
+
+h1{
+font-size:34px;
+margin-bottom:20px;
+}
+
+#typed{
+width:85%;
+margin:auto;
+font-size:20px;
+min-height:120px;
+}
+
+button{
+font-size:18px;
+padding:14px 30px;
+margin:20px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+}
+
+#yes{
+background:white;
+color:#ff2e63;
+}
+
+#no{
+background:#ff2e63;
+color:white;
+}
+
+.ring{
+font-size:90px;
+animation:spin 3s linear infinite;
+}
+
+@keyframes spin{
+from{transform:rotate(0deg);}
+to{transform:rotate(360deg);}
+}
+
+.confetti{
+position:fixed;
+width:10px;
+height:10px;
+top:-10px;
+animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+to{transform:translateY(100vh) rotate(720deg);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+<h1>Maria Stratual… aproape Leonte ❤️</h1>
+
+<div id="typed"></div>
+
+<h1>Vrei sa fii Valentinul meu? 💍❤️</h1>
+
+<button id="yes" onclick="yes()">DA ❤️</button>
+<button id="no" onclick="move()">NU 😢</button>
+
+<p style="margin-top:40px;">Cu drag, Soțul tău Leonte Mihai ❤️</p>
+</div>
+
+<script>
+
+var text="Din toate momentele vieții mele, cele cu tine sunt cele care contează. Cu tine vreau toate verile, toate începuturile și toate pentru totdeauna. Tu ești liniștea mea și nebunia mea frumoasă.";
+var i=0;
+function typeWriter(){
+if(i<text.length){
+document.getElementById("typed").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typeWriter,30);
+}}
+typeWriter();
+
+function move(){
+var btn=document.getElementById("no");
+btn.style.position="absolute";
+btn.style.top=Math.random()*window.innerHeight+"px";
+btn.style.left=Math.random()*window.innerWidth+"px";
+}
+
+function yes(){
+
+document.body.innerHTML=`
+<div style="position:relative;height:100vh;text-align:center;color:white;overflow:hidden;">
+
+<div style="
+position:absolute;
+width:100%;
+height:100%;
+background:url('https://i.ibb.co/Tx7w9p7F/40481-A74-8-CC1-4-D78-8-A14-5-E8-D8-CCAAF39.jpg') center/cover no-repeat;
+animation:zoom 15s infinite alternate ease-in-out;
+filter:brightness(0.6);
+z-index:-1;">
+</div>
+
+<div style="padding-top:120px;">
+<div class="ring">💍</div>
+<h1 style="font-size:42px;">OFICIAL ❤️</h1>
+<h2 style="font-size:30px;">Maria Leonte 💍</h2>
+<p style="margin-top:20px;">Te iubesc infinit.</p>
+<p style="margin-top:30px;">Cu drag, Soțul tău Leonte Mihai ❤️</p>
+</div>
+
+</div>
+`;
+
+for(let i=0;i<300;i++){
+let conf=document.createElement('div');
+conf.className='confetti';
+conf.style.left=Math.random()*100+"vw";
+conf.style.background="hsl("+Math.random()*360+",100%,50%)";
+conf.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(conf);
+}
+}
+
+</script>
+
+</body>
+</html>
